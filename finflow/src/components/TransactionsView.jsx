@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Loader2, Plus, Search, Trash2 } from 'lucide-react'
+import { Pencil, Plus, Search, Trash2 } from 'lucide-react'
 import { formatCurrency, formatDate, getCategoryMeta } from '../utils/formatters'
 import CategoryIcon from './CategoryIcon'
 
@@ -12,8 +12,8 @@ const FILTERS = [
 export default function TransactionsView({
   transactions,
   onOpenNewModal,
+  onEditTransaction,
   onDeleteTransaction,
-  deletingId,
 }) {
   const [searchQuery, setSearchQuery] = useState('')
   const [typeFilter, setTypeFilter] = useState('all')
@@ -127,7 +127,6 @@ export default function TransactionsView({
               {filteredTransactions.map((tx) => {
                 const isIncome = tx.type === 'income'
                 const meta = getCategoryMeta(tx.category)
-                const isDeleting = deletingId === tx.id
 
                 return (
                   <li
@@ -170,19 +169,24 @@ export default function TransactionsView({
                         </span>
                       </div>
 
-                      <button
-                        type="button"
-                        onClick={() => onDeleteTransaction(tx.id)}
-                        disabled={isDeleting}
-                        aria-label={`Delete ${tx.title}`}
-                        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-600 focus:outline-none focus:ring-2 focus:ring-rose-500/20 disabled:opacity-50 dark:text-slate-500 dark:hover:bg-rose-500/15 dark:hover:text-rose-400"
-                      >
-                        {isDeleting ? (
-                          <Loader2 className="h-4 w-4 animate-spin text-rose-600 dark:text-rose-400" />
-                        ) : (
+                      <div className="flex shrink-0 items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={() => onEditTransaction(tx)}
+                          aria-label={`Edit ${tx.title}`}
+                          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-gray-100 hover:text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-slate-900/15 dark:text-slate-500 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+                        >
+                          <Pencil className="h-3.5 w-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onDeleteTransaction(tx.id)}
+                          aria-label={`Delete ${tx.title}`}
+                          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-600 focus:outline-none focus:ring-2 focus:ring-rose-500/20 dark:text-slate-500 dark:hover:bg-rose-500/15 dark:hover:text-rose-400"
+                        >
                           <Trash2 className="h-4 w-4" />
-                        )}
-                      </button>
+                        </button>
+                      </div>
                     </div>
                   </li>
                 )
@@ -198,14 +202,13 @@ export default function TransactionsView({
                     <th className="px-4 py-3.5">Category</th>
                     <th className="px-4 py-3.5">Date</th>
                     <th className="px-4 py-3.5 text-right">Amount</th>
-                    <th className="py-3.5 pl-4 pr-6 text-right">Action</th>
+                    <th className="py-3.5 pl-4 pr-6 text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-100 text-sm dark:divide-slate-800">
                   {filteredTransactions.map((tx) => {
                     const isIncome = tx.type === 'income'
                     const meta = getCategoryMeta(tx.category)
-                    const isDeleting = deletingId === tx.id
 
                     return (
                       <tr
@@ -249,19 +252,24 @@ export default function TransactionsView({
                         </td>
 
                         <td className="py-4 pl-4 pr-6 text-right">
-                          <button
-                            type="button"
-                            onClick={() => onDeleteTransaction(tx.id)}
-                            disabled={isDeleting}
-                            aria-label={`Delete ${tx.title}`}
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-600 focus:outline-none focus:ring-2 focus:ring-rose-500/20 disabled:opacity-50 dark:text-slate-500 dark:hover:bg-rose-500/15 dark:hover:text-rose-400"
-                          >
-                            {isDeleting ? (
-                              <Loader2 className="h-4 w-4 animate-spin text-rose-600 dark:text-rose-400" />
-                            ) : (
+                          <div className="inline-flex items-center justify-end gap-1">
+                            <button
+                              type="button"
+                              onClick={() => onEditTransaction(tx)}
+                              aria-label={`Edit ${tx.title}`}
+                              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-gray-100 hover:text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-slate-900/15 dark:text-slate-500 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+                            >
+                              <Pencil className="h-3.5 w-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => onDeleteTransaction(tx.id)}
+                              aria-label={`Delete ${tx.title}`}
+                              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-600 focus:outline-none focus:ring-2 focus:ring-rose-500/20 dark:text-slate-500 dark:hover:bg-rose-500/15 dark:hover:text-rose-400"
+                            >
                               <Trash2 className="h-4 w-4" />
-                            )}
-                          </button>
+                            </button>
+                          </div>
                         </td>
                       </tr>
                     )

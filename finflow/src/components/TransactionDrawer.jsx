@@ -6,15 +6,28 @@ import {
   getTodayISO,
 } from '../utils/formatters'
 
-export default function TransactionDrawer({ onClose, onSubmit, isSaving }) {
-  const [type, setType] = useState('expense')
-  const [title, setTitle] = useState('')
-  const [amount, setAmount] = useState('')
-  const [category, setCategory] = useState(EXPENSE_CATEGORIES[0])
-  const [date, setDate] = useState(getTodayISO)
+export default function TransactionDrawer({
+  initialTransaction = null,
+  onClose,
+  onSubmit,
+  isSaving = false,
+}) {
+  const isEditing = Boolean(initialTransaction)
+  const [type, setType] = useState(initialTransaction?.type || 'expense')
+  const [title, setTitle] = useState(initialTransaction?.title || '')
+  const [amount, setAmount] = useState(
+    initialTransaction?.amount != null ? String(initialTransaction.amount) : ''
+  )
+  const [category, setCategory] = useState(
+    initialTransaction?.category || EXPENSE_CATEGORIES[0]
+  )
+  const [date, setDate] = useState(initialTransaction?.date || getTodayISO())
   const [formError, setFormError] = useState('')
 
-  const categories = type === 'income' ? INCOME_CATEGORIES : EXPENSE_CATEGORIES
+  const baseCategories = type === 'income' ? INCOME_CATEGORIES : EXPENSE_CATEGORIES
+  const categories = baseCategories.includes(category)
+    ? baseCategories
+    : [category, ...baseCategories]
 
   useEffect(() => {
     const handleKeyDown = (event) => {
@@ -86,10 +99,12 @@ export default function TransactionDrawer({ onClose, onSubmit, isSaving }) {
               id="drawer-title"
               className="font-display text-lg font-semibold text-[#0F172A] dark:text-slate-100"
             >
-              New Transaction
+              {isEditing ? 'Edit Transaction' : 'New Transaction'}
             </h2>
             <p className="mt-0.5 text-xs text-[#64748B] dark:text-slate-400">
-              Record an incoming payout or outgoing expense.
+              {isEditing
+                ? 'Update the details of this ledger entry.'
+                : 'Record an incoming payout or outgoing expense.'}
             </p>
           </div>
           <button
@@ -251,7 +266,9 @@ export default function TransactionDrawer({ onClose, onSubmit, isSaving }) {
               className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#0F172A] px-4 py-2.5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-[#1E293B] disabled:opacity-60 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-white"
             >
               {isSaving && <Loader2 className="h-4 w-4 animate-spin" />}
-              <span>{isSaving ? 'Saving…' : 'Save Transaction'}</span>
+              <span>
+                {isSaving ? 'Saving…' : isEditing ? 'Save Changes' : 'Save Transaction'}
+              </span>
             </button>
           </div>
         </form>

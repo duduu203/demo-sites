@@ -4,6 +4,7 @@ import {
   LayoutGrid,
   Moon,
   Plus,
+  RotateCcw,
   Sun,
   Waves,
 } from 'lucide-react'
@@ -18,13 +19,10 @@ export default function TopNav({
   activeView,
   onSelectView,
   onOpenNewModal,
-  dataMode,
-  isLoading,
+  onResetDemoData,
   isDark,
   onToggleTheme,
 }) {
-  const isLive = dataMode === 'live'
-
   return (
     <>
       <header className="sticky top-0 z-30 border-b border-gray-200/90 bg-white/90 backdrop-blur-md transition-colors duration-200 dark:border-slate-800 dark:bg-slate-900/90">
@@ -73,42 +71,36 @@ export default function TopNav({
             })}
           </nav>
 
-          {/* Right Actions: Live DB Status + Theme Toggle + New Transaction */}
-          <div className="flex items-center gap-2 sm:gap-2.5">
+          {/* Right Actions: Demo Mode Badge + Reset Demo Data + Theme Toggle + New Transaction */}
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <div
-              title={
-                isLive
-                  ? 'Connected to Supabase transactions table'
-                  : 'Running with local in-memory demo data'
-              }
-              className={`hidden items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors sm:inline-flex ${
-                isLoading
-                  ? 'border-gray-200 bg-gray-50 text-[#64748B] dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-400'
-                  : isLive
-                    ? 'border-emerald-200/90 bg-emerald-50/80 text-emerald-700 dark:border-emerald-500/25 dark:bg-emerald-500/15 dark:text-emerald-400'
-                    : 'border-amber-200/90 bg-amber-50/80 text-amber-700 dark:border-amber-500/25 dark:bg-amber-500/15 dark:text-amber-300'
-              }`}
+              title="Demo Mode — changes are saved locally in your browser"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-amber-200/90 bg-amber-50/80 px-2.5 py-1 text-xs font-medium text-amber-700 transition-colors dark:border-amber-500/25 dark:bg-amber-500/15 dark:text-amber-300 sm:gap-2 sm:px-3 sm:py-1.5"
             >
-              <span
-                className={`h-2 w-2 rounded-full ${
-                  isLoading
-                    ? 'animate-pulse bg-slate-400'
-                    : isLive
-                      ? 'bg-emerald-500 dark:bg-emerald-400'
-                      : 'bg-amber-500 dark:bg-amber-400'
-                }`}
-              />
-              <span>
-                {isLoading ? 'Syncing…' : isLive ? 'Live DB' : 'Demo Mode'}
-              </span>
+              <span className="h-1.5 w-1.5 rounded-full bg-amber-500 dark:bg-amber-400 sm:h-2 sm:w-2" />
+              <span className="hidden sm:inline">Demo Mode</span>
+              <span className="sm:hidden">Demo</span>
             </div>
+
+            <button
+              type="button"
+              onClick={onResetDemoData}
+              aria-label="Reset Demo Data"
+              title="Reset Demo Data"
+              className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-gray-200 bg-white px-2.5 text-xs font-medium text-[#64748B] shadow-xs transition-colors hover:bg-[#F6F8FB] hover:text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-slate-900/15 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100 dark:focus:ring-slate-100/20 lg:px-3"
+            >
+              <RotateCcw className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
+              <span className="hidden whitespace-nowrap sm:inline md:hidden lg:inline">
+                Reset Demo Data
+              </span>
+            </button>
 
             <button
               type="button"
               onClick={onToggleTheme}
               aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
               title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-gray-200 bg-white text-[#64748B] shadow-xs transition-colors hover:bg-[#F6F8FB] hover:text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-slate-900/15 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100 dark:focus:ring-slate-100/20"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-gray-200 bg-white text-[#64748B] shadow-xs transition-colors hover:bg-[#F6F8FB] hover:text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-slate-900/15 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100 dark:focus:ring-slate-100/20"
             >
               {isDark ? (
                 <Sun className="h-4 w-4" strokeWidth={2} />
@@ -120,11 +112,11 @@ export default function TopNav({
             <button
               type="button"
               onClick={onOpenNewModal}
-              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#0F172A] px-3 py-2 text-xs font-medium text-white shadow-xs transition-colors hover:bg-[#1E293B] focus:outline-none focus:ring-2 focus:ring-slate-900/20 focus:ring-offset-2 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-white dark:focus:ring-slate-100/25 dark:focus:ring-offset-slate-900 sm:px-4 sm:text-sm"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#0F172A] px-3 py-2 text-xs font-medium text-white shadow-xs transition-colors hover:bg-[#1E293B] focus:outline-none focus:ring-2 focus:ring-slate-900/20 focus:ring-offset-2 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-white dark:focus:ring-slate-100/25 dark:focus:ring-offset-slate-900 sm:px-3.5 sm:text-sm"
             >
               <Plus className="h-4 w-4 shrink-0" strokeWidth={2.25} />
-              <span className="hidden sm:inline">New Transaction</span>
-              <span className="sm:hidden">New</span>
+              <span className="hidden sm:inline md:hidden lg:inline">New Transaction</span>
+              <span className="sm:hidden md:inline lg:hidden">New</span>
             </button>
           </div>
         </div>
