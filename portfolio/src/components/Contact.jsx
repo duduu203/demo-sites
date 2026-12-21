@@ -49,11 +49,11 @@ export default function Contact() {
                 {/* Direct Contact Buttons */}
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:flex-col">
                   <a
-                    href="mailto:hello@duduu203.dev?subject=Freelance%20Web%20Development%20Inquiry"
+                    href="mailto:contact.dudu.web@gmail.com?subject=Freelance%20Web%20Development%20Inquiry"
                     className="inline-flex items-center justify-center gap-2.5 rounded-xl border border-zinc-800 bg-zinc-950 px-5 py-3 text-sm font-medium text-zinc-200 transition-all hover:border-indigo-500/50 hover:bg-zinc-900 hover:text-white"
                   >
                     <Mail className="h-4 w-4 text-indigo-400" />
-                    hello@duduu203.dev
+                    contact.dudu.web@gmail.com
                   </a>
                   <a
                     href="https://www.fiverr.com/"
