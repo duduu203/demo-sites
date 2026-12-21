@@ -13,7 +13,7 @@ const techStack = [
   { name: 'Tailwind CSS', detail: 'Utility-First Styling', icon: Wind },
   { name: 'JavaScript', detail: 'Modern ES6+ Logic', icon: FileCode2 },
   { name: 'Responsive Design', detail: 'Mobile-First Layouts', icon: Smartphone },
-  { name: 'Git & Deployment', detail: 'GitHub & Netlify CI', icon: GitBranch },
+  { name: 'Git & Deployment', detail: 'GitHub & CI/CD', icon: GitBranch },
 ]
 
 export default function About() {
