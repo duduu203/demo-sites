@@ -17,7 +17,7 @@ function ProjectPreview({ project }) {
               <span className="h-2 w-2 rounded-full bg-stone-700" />
             </div>
             <span className="font-mono text-[10px] tracking-wider text-amber-200/70">
-              roast-n-bloom-demo.netlify.app
+              roast-and-bloom-one.vercel.app
             </span>
           </div>
           <div className="my-auto py-2">
@@ -90,7 +90,7 @@ function ProjectPreview({ project }) {
               </span>
             </div>
             <span className="font-mono text-[10px] tracking-wider text-emerald-300/70">
-              finflow-demo-site.netlify.app
+              finflow-eight-nu.vercel.app
             </span>
           </div>
           <div className="my-auto flex items-end justify-between gap-4 py-2">
@@ -111,6 +111,50 @@ function ProjectPreview({ project }) {
               <span className="h-10 w-2.5 rounded-t bg-emerald-500/60" />
               <span className="h-9 w-2.5 rounded-t bg-indigo-500/60" />
               <span className="h-14 w-2.5 rounded-t bg-emerald-400" />
+            </div>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  if (project.previewStyle === 'realestate') {
+    return (
+      <div className="relative h-52 w-full overflow-hidden border-b border-zinc-800 bg-gradient-to-br from-stone-950 via-amber-950/35 to-zinc-950 p-5">
+        {/* Decorative warm champagne glow */}
+        <div className="absolute -bottom-8 -right-8 h-36 w-36 rounded-full bg-amber-300/15 blur-2xl transition-transform duration-500 group-hover:scale-125" />
+        {/* Editorial real estate preview */}
+        <div className="relative flex h-full flex-col justify-between rounded-xl border border-stone-700/60 bg-stone-950/90 p-4 shadow-xl backdrop-blur-sm transition-transform duration-300 group-hover:-translate-y-1">
+          <div className="flex items-center justify-between border-b border-stone-800/80 pb-2.5">
+            <span className="font-serif text-xs uppercase tracking-[0.2em] text-stone-100">
+              Haven Estates
+            </span>
+            <span className="font-mono text-[10px] tracking-wider text-amber-200/70">
+              haven-estates-three.vercel.app
+            </span>
+          </div>
+          <div className="my-auto flex items-end justify-between gap-4 py-2">
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-amber-300/80">
+                Private Collection
+              </p>
+              <p className="mt-0.5 text-lg font-semibold tracking-tight text-stone-100">
+                Villa Aurelia
+              </p>
+              <div className="mt-2 flex gap-2">
+                <span className="rounded bg-amber-400/15 px-2 py-0.5 font-mono text-[10px] font-medium text-amber-200">
+                  $6.4M
+                </span>
+                <span className="rounded bg-stone-800 px-2 py-0.5 text-[10px] font-medium text-stone-300">
+                  Private Viewing
+                </span>
+              </div>
+            </div>
+            <div className="flex flex-col items-end gap-1.5">
+              <div className="h-12 w-20 rounded-md border border-stone-700/70 bg-gradient-to-tr from-stone-900 via-stone-800 to-amber-900/40 p-1.5">
+                <div className="h-full w-full rounded-sm border border-amber-200/15 bg-stone-950/40" />
+              </div>
+              <span className="font-mono text-[9px] text-stone-400">6 BD &middot; 8 BA</span>
             </div>
           </div>
         </div>
